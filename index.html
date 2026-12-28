@@ -11,13 +11,15 @@
     :root {
       --bg-top: #f2edf5;
       --bg-mid: #f9f6f2;
-      --card: rgba(255, 255, 255, 0.95);
+      --card: rgba(255, 255, 255, 0.96);
       --ink: #221c24;
       --muted: #6c6370;
       --accent: #594969;
       --accent-soft: #ede6f2;
       --gold: #9a7b3c;
       --border: #e4dce8;
+      --sale: #b42318;
+      --sale-bg: #fef3f2;
       --wa: #1c8548;
     }
     * { box-sizing: border-box; }
@@ -84,14 +86,32 @@
     }
     .catalog-head {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
+      gap: 10px;
       margin-bottom: 12px;
     }
     .catalog-head h2 {
       margin: 0;
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 28px;
+    }
+    .cats { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cat-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .cat-btn.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
     }
     .catalog-grid {
       display: grid;
@@ -107,6 +127,7 @@
       cursor: pointer;
       transition: 0.15s ease;
       text-align: left;
+      position: relative;
     }
     .prod-card.active {
       border-color: var(--accent);
@@ -120,8 +141,21 @@
       display: block;
       background: #efeaf2;
     }
+    .off-pill {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: var(--sale-bg);
+      color: var(--sale);
+      border: 1px solid #fecdca;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: 999px;
+    }
     .prod-card .name { font-weight: 700; font-size: 14px; margin-top: 8px; }
-    .prod-card .from { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+    .prod-card .price-mini { font-size: 12.5px; margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+    .prod-card del { color: var(--muted); font-size: 11.5px; }
 
     .detail-grid {
       display: grid;
@@ -152,8 +186,13 @@
     .thumbs img.active { border-color: var(--accent); opacity: 1; }
     .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); }
     h1 { margin: 4px 0 6px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.08; }
-    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 2px; }
+    .price-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 6px 0 2px; }
     .price { font-size: 28px; font-weight: 700; }
+    .mrp-cut { font-size: 17px; color: var(--muted); text-decoration: line-through; }
+    .off-badge {
+      background: var(--sale-bg); color: var(--sale); font-size: 11.5px;
+      font-weight: 700; padding: 3px 8px; border-radius: 999px;
+    }
     .unit-tag, .meta { color: var(--muted); font-size: 13px; }
     .meta { margin-bottom: 14px; }
     .label { font-size: 11px; font-weight: 700; margin: 14px 0 8px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
@@ -167,13 +206,38 @@
     .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
     .qty-box button { width: 38px; height: 38px; border: none; background: transparent; font-size: 18px; cursor: pointer; }
     .qty-box span { padding: 0 12px; font-weight: 700; }
-    .add-btn, .wa-btn {
-      width: 100%; margin-top: 10px; padding: 14px; border-radius: 14px;
-      border: none; font-size: 14.5px; font-weight: 700; cursor: pointer;
+    .add-btn, .wa-btn, .ask-btn {
+      width: 100%; margin-top: 10px; padding: 13px; border-radius: 14px;
+      border: none; font-size: 14px; font-weight: 700; cursor: pointer;
     }
     .add-btn { background: var(--ink); color: #fff; margin-top: 16px; }
     .wa-btn { background: var(--wa); color: #fff; }
+    .ask-btn {
+      background: var(--accent-soft); color: var(--accent);
+      border: 1px solid #d5c7e3; margin-top: 12px;
+    }
     .notes { margin-top: 16px; font-size: 13.5px; line-height: 1.65; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
+
+    .qa-box {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 12px;
+    }
+    .qa-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.7px; color: var(--muted); margin-bottom: 8px;
+    }
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 9px 0;
+    }
+    summary {
+      font-size: 13px; font-weight: 600; cursor: pointer; list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::after { content: "+"; color: var(--muted); font-size: 15px; }
+    details[open] summary::after { content: "−"; }
+    details p { margin: 6px 0 2px; font-size: 12.5px; line-height: 1.5; color: var(--muted); }
 
     .drawer { position: fixed; inset: 0; background: rgba(24,18,28,0.5); display: none; justify-content: flex-end; z-index: 50; }
     .drawer.open { display: flex; }
@@ -201,7 +265,7 @@
   <div class="container">
     <div class="catalog-head">
       <h2>Store Catalog</h2>
-      <span id="prodCount" style="color:var(--muted);font-size:13px;"></span>
+      <div class="cats" id="catFilters"></div>
     </div>
     <div class="catalog-grid" id="catalogGrid"></div>
 
@@ -219,6 +283,8 @@
         <h1 id="prodName"></h1>
         <div class="price-row">
           <div class="price" id="packPrice"></div>
+          <div class="mrp-cut" id="packMrp"></div>
+          <div class="off-badge" id="packOff"></div>
           <div class="unit-tag" id="unitTag"></div>
         </div>
         <div class="meta" id="unitMeta"></div>
@@ -241,6 +307,12 @@
         <button class="add-btn" onclick="addToCart()">Add to Cart</button>
         <button class="wa-btn" onclick="toggleCart(true)">Checkout on WhatsApp</button>
         <div class="notes" id="prodNotes"></div>
+
+        <div class="qa-box">
+          <div class="qa-title">Questions & Quick Help</div>
+          <div id="prodFaqs"></div>
+          <button class="ask-btn" onclick="askOnWhatsApp()">Ask on WhatsApp about this product</button>
+        </div>
       </div>
     </div>
   </div>
@@ -263,18 +335,22 @@
   <script>
     const STORE_CONFIG = {
       whatsappNumber: "919634430675",
-      notice: "✨ Freshly Hand-Rolled Organic Cones • Store in Freezer • Unlimited WhatsApp Orders ✨",
+      notice: "✨ Freshly Hand-Rolled Organic Henna • Store in Freezer • WhatsApp Checkout ✨",
       tagline: "Organic Henna • All India Shipping"
     };
+
+    const CATEGORIES = ["All", "Cones", "Kits", "Aftercare", "Powder & Oils"];
 
     const PRODUCTS = [
       {
         id: "organic-cones",
+        category: "Cones",
         badge: "Bestseller • Hand-Rolled",
         name: "Organic Mehndi Cones",
         pricingMode: "perCone",
         weightPerCone: 20,
         pricePerCone: 30,
+        mrpPerCone: 33, // ~10% extra cut price
         sizes: [6, 9, 12, 15, 50],
         images: [
           { src: "20260713_092955.jpg", label: "Signature Cone Lineup" },
@@ -282,78 +358,104 @@
           { src: "20260709_061601(1)(1).jpg", label: "24–48hr Dark Stain" },
           { src: "20260525_085335(1)(1).jpg", label: "Bundle Pack" }
         ],
-        notes: "• 20g each cone (₹30/cone)<br>• Keep stored in freezer for best stain<br>• Shipping charges confirmed on WhatsApp"
+        notes: "• 20g each cone (₹30/cone)<br>• Keep stored in freezer for best stain<br>• Shipping charges confirmed on WhatsApp",
+        faqs: [
+          { q: "How should I store the cones?", a: "Keep them in the freezer immediately after delivery and thaw for 15–20 mins before use." },
+          { q: "Which pack is right for me?", a: "6–9 cones for casual/festive use, 12–15 for family events, and 50 for bulk/artists." }
+        ]
       },
       {
         id: "bridal-blend-diy-kit",
+        category: "Kits",
         badge: "Beginner Friendly • DIY Kit",
         name: "Bridal Blend Diy Kit",
         pricingMode: "fixed",
         fixedPrice: 399,
+        mrpPrice: 439,
         unitLabel: "1 Complete Kit",
         images: [
           { src: "1000227744.jpg", label: "Complete Kit Basket View" },
           { src: "1000227750.jpg", label: "Powder, Oil & Tools" },
           { src: "1000234419.jpg", label: "Box Packaging View" }
         ],
-        notes: "Perfect for beginners who want to learn cone making at home.<br><br><strong>Kit Includes:</strong><br>• 100 gm Fresh Green Henna Powder ✅️<br>• 30 ml Premium Bridal Blend Essential Oil ✅️<br>• 20 Cellophane Sheets ✅️<br>• 1 Piping Bag ✅️<br>• Recipe Card ✅️<br>• cello tape ✅️<br>• 1 pin (0.38 mm) ✅️<br><br>Everything you need to make your own henna cones.<br>🌿 Makes approximately 25 to 30 cones."
+        notes: "Perfect for beginners who want to learn cone making at home.<br><br><strong>Kit Includes:</strong><br>• 100 gm Fresh Green Henna Powder ✅️<br>• 30 ml Premium Bridal Blend Essential Oil ✅️<br>• 20 Cellophane Sheets ✅️<br>• 1 Piping Bag ✅️<br>• Recipe Card ✅️<br>• cello tape ✅️<br>• 1 pin (0.38 mm) ✅️<br><br>Everything you need to make your own henna cones.<br>🌿 Makes approximately 25 to 30 cones.",
+        faqs: [
+          { q: "Is this kit good for first-time cone rollers?", a: "Yes, it includes the recipe card, cellophane sheets, piping bag, tape, and pin so you can practice at home." },
+          { q: "How many cones does 1 kit make?", a: "Approximately 25 to 30 cones depending on cone size." }
+        ]
       },
       {
         id: "aftercare-oil",
+        category: "Aftercare",
         badge: "Post-Henna Care",
         name: "Aftercare oil",
         pricingMode: "fixed",
         fixedPrice: 40,
+        mrpPrice: 45,
         unitLabel: "10 ml",
         images: [
           { src: "aftercare-oil-1.jpg", label: "Aftercare Oil View 1" },
           { src: "aftercare-oil-2.jpg", label: "Aftercare Oil View 2" },
           { src: "aftercare-oil-3.jpg", label: "Aftercare Oil View 3" }
         ],
-        notes: "Our Aftercare Oil is designed to help soften dried henna paste for easy removal while keeping your skin moisturised.<br><br>• Helps loosen dried henna paste.<br>• Nourishes and moisturises the skin.<br>• Easy to apply after henna removal.<br><br>Available in: 10 ml"
+        notes: "Our Aftercare Oil is designed to help soften dried henna paste for easy removal while keeping your skin moisturised.<br><br>• Helps loosen dried henna paste.<br>• Nourishes and moisturises the skin.<br>• Easy to apply after henna removal.<br><br>Available in: 10 ml",
+        faqs: [
+          { q: "When do I apply Aftercare Oil?", a: "Gently apply over dried mehndi before scraping it off so it comes off cleanly without tugging." }
+        ]
       },
       {
         id: "aftercare-balm",
+        category: "Aftercare",
         badge: "Post-Henna Care",
         name: "Aftercare Balm",
         pricingMode: "fixed",
         fixedPrice: 60,
+        mrpPrice: 66,
         unitLabel: "8 gm",
         images: [
           { src: "aftercare-balm-1.jpg", label: "Aftercare Balm View 1" },
           { src: "aftercare-balm-2.jpg", label: "Aftercare Balm View 2" },
           { src: "aftercare-balm-3.jpg", label: "Aftercare Balm View 3" }
         ],
-        notes: "Give your henna stain some extra care with our Aftercare Balm. A moisturising balm formulated for use after henna paste removal to keep the skin soft and nourished.<br><br>• Easy to apply.<br>• Helps moisturise dry skin.<br>• Perfect for post-henna aftercare.<br><br>Available in: 8 gm"
+        notes: "Give your henna stain some extra care with our Aftercare Balm. A moisturising balm formulated for use after henna paste removal to keep the skin soft and nourished.<br><br>• Easy to apply.<br>• Helps moisturise dry skin.<br>• Perfect for post-henna aftercare.<br><br>Available in: 8 gm",
+        faqs: [
+          { q: "Can I use this with regular cones too?", a: "Yes, it helps lock moisture on hands/feet after removing henna." }
+        ]
       },
       {
         id: "mehndi-powder",
+        category: "Powder & Oils",
         badge: "New Crop • 5x Sifted",
         name: "Mehndi Powder",
         pricingMode: "sizes",
         variants: [
-          { label: "100gm", price: 110 },
-          { label: "200 gm", price: 210 },
-          { label: "500 gm", price: 369 },
-          { label: "1 kg", price: 549 }
+          { label: "100gm", price: 110, mrp: 121 },
+          { label: "200 gm", price: 210, mrp: 231 },
+          { label: "500 gm", price: 369, mrp: 409 },
+          { label: "1 kg", price: 549, mrp: 609 }
         ],
         images: [
           { src: "mehndi-powder-1.jpg", label: "Mehndi Powder View 1" },
           { src: "mehndi-powder-2.jpg", label: "Mehndi Powder View 2" },
           { src: "mehndi-powder-3.jpg", label: "Mehndi Powder View 3" }
         ],
-        notes: "🌿 Premium New Crop Organic Mehndi Powder<br><br>✨ 100% Organic Mehndi Powder<br>✨ Fine 5-times sifted<br>✨ Natural green colour<br>✨ Smooth & silky consistency<br>✨ Excellent stringy texture<br>✨ Ideal for professional body art and cone making.<br><br>Carefully sourced for a smooth, stringy paste and a beautiful, rich henna stain. Perfect for mehndi artists who never compromise on quality! 🤎"
+        notes: "🌿 Premium New Crop Organic Mehndi Powder<br><br>✨ 100% Organic Mehndi Powder<br>✨ Fine 5-times sifted<br>✨ Natural green colour<br>✨ Smooth & silky consistency<br>✨ Excellent stringy texture<br>✨ Ideal for professional body art and cone making.<br><br>Carefully sourced for a smooth, stringy paste and a beautiful, rich henna stain. Perfect for mehndi artists who never compromise on quality! 🤎",
+        faqs: [
+          { q: "Does this need extra sieving?", a: "It is 5-times sifted; artists who want ultra-fine bridal tips can still do a quick final sieve." },
+          { q: "Is it suitable for bridal paste?", a: "Yes, it is formulated for smooth, stringy paste and deep stain." }
+        ]
       },
       {
         id: "bridal-blend-essential-oil",
+        category: "Powder & Oils",
         badge: "Pure Essential Blend",
         name: "Bridal Blend Essential Oil",
         pricingMode: "sizes",
         variants: [
-          { label: "30 ml", price: 179 },
-          { label: "100ml", price: 450 },
-          { label: "500ml", price: 1599 },
-          { label: "1 litre", price: 2800 }
+          { label: "30 ml", price: 179, mrp: 199 },
+          { label: "100ml", price: 450, mrp: 499 },
+          { label: "500ml", price: 1599, mrp: 1759 },
+          { label: "1 litre", price: 2800, mrp: 3080 }
         ],
         images: [
           { src: "essential-oil-1.jpg", label: "Essential Oil View 1" },
@@ -361,39 +463,84 @@
           { src: "essential-oil-3.jpg", label: "Essential Oil View 3" },
           { src: "essential-oil-4.jpg", label: "Essential Oil View 4" }
         ],
-        notes: "A specially formulated blend of pure essential oils for henna paste preparation.<br><br>✨ Carefully blended essential oils<br>✨ Helps achieve a rich, deep henna stain<br>✨️ Fades naturally, no peel off<br>✨ Ideal for bridal and professional henna paste<br>✨ Suitable for regular henna mixing too<br><br>A must-have essential for every mehndi artist! 🌿"
+        notes: "A specially formulated blend of pure essential oils for henna paste preparation.<br><br>✨ Carefully blended essential oils<br>✨ Helps achieve a rich, deep henna stain<br>✨️ Fades naturally, no peel off<br>✨ Ideal for bridal and professional henna paste<br>✨ Suitable for regular henna mixing too<br><br>A must-have essential for every mehndi artist! 🌿",
+        faqs: [
+          { q: "Can I use it for regular mixing as well as bridal?", a: "Yes, it works for both bridal batches and everyday henna mixing." }
+        ]
       }
     ];
 
+    let activeCategory = "All";
     let activeProdIdx = 0;
     let selectedSize = null;
     let selectedVariant = null;
     let qty = 1;
     let cart = [];
 
-    function getUnitPrice(prod) {
-      if (prod.pricingMode === "fixed") return prod.fixedPrice;
-      if (prod.pricingMode === "sizes") return (selectedVariant || prod.variants[0]).price;
-      return (selectedSize || prod.sizes[0]) * prod.pricePerCone;
+    function getPricing(prod) {
+      if (prod.pricingMode === "fixed") {
+        return { price: prod.fixedPrice, mrp: prod.mrpPrice || null };
+      }
+      if (prod.pricingMode === "sizes") {
+        const v = selectedVariant || prod.variants[0];
+        return { price: v.price, mrp: v.mrp || null };
+      }
+      const s = selectedSize || prod.sizes[0];
+      return {
+        price: s * prod.pricePerCone,
+        mrp: prod.mrpPerCone ? s * prod.mrpPerCone : null
+      };
+    }
+
+    function offPercent(price, mrp) {
+      if (!mrp || mrp <= price) return 0;
+      return Math.round(((mrp - price) / mrp) * 100);
+    }
+
+    function renderFilters() {
+      const wrap = document.getElementById("catFilters");
+      wrap.innerHTML = CATEGORIES.map(cat => `
+        <button class="cat-btn ${cat === activeCategory ? "active" : ""}" onclick="setCategory('${cat}')">${cat}</button>
+      `).join("");
+    }
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      const firstMatch = PRODUCTS.findIndex(p => cat === "All" || p.category === cat);
+      if (firstMatch !== -1) selectProduct(firstMatch);
+      else { renderFilters(); renderCatalog(); }
     }
 
     function renderCatalog() {
       document.getElementById("noticeBar").textContent = STORE_CONFIG.notice;
       document.getElementById("tagline").textContent = STORE_CONFIG.tagline;
-      document.getElementById("prodCount").textContent = `${PRODUCTS.length} products`;
+      renderFilters();
 
       const grid = document.getElementById("catalogGrid");
-      grid.innerHTML = PRODUCTS.map((p, idx) => {
+      const list = PRODUCTS
+        .map((p, idx) => ({ p, idx }))
+        .filter(({ p }) => activeCategory === "All" || p.category === activeCategory);
+
+      grid.innerHTML = list.map(({ p, idx }) => {
         const startPrice =
           p.pricingMode === "fixed" ? p.fixedPrice :
           p.pricingMode === "sizes" ? p.variants[0].price :
           p.sizes[0] * p.pricePerCone;
+        const startMrp =
+          p.pricingMode === "fixed" ? p.mrpPrice :
+          p.pricingMode === "sizes" ? p.variants[0].mrp :
+          (p.mrpPerCone ? p.sizes[0] * p.mrpPerCone : null);
+        const pct = offPercent(startPrice, startMrp);
         const thumb = p.images[0]?.src || "";
         return `
           <div class="prod-card ${idx === activeProdIdx ? "active" : ""}" onclick="selectProduct(${idx})">
+            ${pct ? `<span class="off-pill">-${pct}%</span>` : ""}
             <img src="${thumb}" alt="${p.name}" />
             <div class="name">${p.name}</div>
-            <div class="from">From ₹${startPrice}</div>
+            <div class="price-mini">
+              <strong>From ₹${startPrice}</strong>
+              ${startMrp ? `<del>₹${startMrp}</del>` : ""}
+            </div>
           </div>
         `;
       }).join("");
@@ -409,6 +556,14 @@
       document.getElementById("prodBadge").textContent = p.badge || "Organic Henna";
       document.getElementById("prodName").textContent = p.name;
       document.getElementById("prodNotes").innerHTML = p.notes || "";
+
+      const faqWrap = document.getElementById("prodFaqs");
+      faqWrap.innerHTML = (p.faqs || []).map(f => `
+        <details>
+          <summary>${f.q}</summary>
+          <p>${f.a}</p>
+        </details>
+      `).join("");
 
       const thumbs = document.getElementById("thumbs");
       thumbs.innerHTML = "";
@@ -472,8 +627,22 @@
 
     function renderPrice() {
       const p = PRODUCTS[activeProdIdx];
-      const unitAmt = getUnitPrice(p);
-      document.getElementById("packPrice").textContent = `₹${unitAmt}`;
+      const { price, mrp } = getPricing(p);
+      const pct = offPercent(price, mrp);
+
+      document.getElementById("packPrice").textContent = `₹${price}`;
+      const mrpEl = document.getElementById("packMrp");
+      const offEl = document.getElementById("packOff");
+      if (mrp && mrp > price) {
+        mrpEl.textContent = `₹${mrp}`;
+        mrpEl.style.display = "inline";
+        offEl.textContent = `${pct}% off`;
+        offEl.style.display = "inline-block";
+      } else {
+        mrpEl.style.display = "none";
+        offEl.style.display = "none";
+      }
+
       if (p.pricingMode === "perCone") {
         document.getElementById("unitTag").textContent = `(₹${p.pricePerCone}/cone)`;
         document.getElementById("unitMeta").textContent = `${p.weightPerCone}g each • ${selectedSize * p.weightPerCone}g total pack`;
@@ -485,7 +654,7 @@
         document.getElementById("unitMeta").textContent = "Ready to add to cart";
       }
       document.getElementById("qtyVal").textContent = qty;
-      document.getElementById("subtotalText").textContent = `Subtotal: ₹${unitAmt * qty}`;
+      document.getElementById("subtotalText").textContent = `Subtotal: ₹${price * qty}`;
     }
 
     function changeQty(d) {
@@ -499,15 +668,21 @@
         p.pricingMode === "perCone" ? `${selectedSize} cones` :
         p.pricingMode === "sizes" ? selectedVariant.label :
         (p.unitLabel || "Standard");
-      const unitPrice = getUnitPrice(p);
+      const { price } = getPricing(p);
       const key = `${p.id}__${label}`;
       const existing = cart.find(i => i.key === key);
       if (existing) existing.qty += qty;
-      else cart.push({ key, name: p.name, label, qty, unitPrice });
+      else cart.push({ key, name: p.name, label, qty, unitPrice: price });
       qty = 1;
       renderPrice();
       renderCart();
       toggleCart(true);
+    }
+
+    function askOnWhatsApp() {
+      const p = PRODUCTS[activeProdIdx];
+      const msg = `Hi Henna with Manu, I have a question about "${p.name}".`;
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
     function toggleCart(open) {
