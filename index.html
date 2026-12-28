@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Henna with Manu — Organic Mehndi Cones</title>
+  <title>Henna with Manu — Organic Henna Store</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -11,7 +11,7 @@
     :root {
       --bg-top: #f2edf5;
       --bg-mid: #f9f6f2;
-      --card: rgba(255, 255, 255, 0.94);
+      --card: rgba(255, 255, 255, 0.95);
       --ink: #221c24;
       --muted: #6c6370;
       --accent: #594969;
@@ -43,7 +43,7 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      background: rgba(249, 246, 242, 0.9);
+      background: rgba(249, 246, 242, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       display: flex;
@@ -56,7 +56,6 @@
       font-weight: 700;
       font-size: 24px;
       line-height: 1;
-      letter-spacing: 0.2px;
     }
     .brand span {
       display: block;
@@ -77,19 +76,59 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 18px rgba(34, 28, 36, 0.15);
     }
-    main {
-      max-width: 1000px;
+    .container {
+      max-width: 1040px;
       margin: 0 auto;
-      padding: 18px 14px 56px;
+      padding: 18px 14px 60px;
+    }
+    .catalog-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+    .catalog-head h2 {
+      margin: 0;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 28px;
+    }
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .prod-card {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 10px;
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-align: left;
+    }
+    .prod-card.active {
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(89, 73, 105, 0.14);
+    }
+    .prod-card img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      border-radius: 12px;
+      display: block;
+      background: #efeaf2;
+    }
+    .prod-card .name { font-weight: 700; font-size: 14px; margin-top: 8px; }
+    .prod-card .from { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+
+    .detail-grid {
       display: grid;
       grid-template-columns: 1.08fr 1fr;
       gap: 22px;
     }
-    @media (max-width: 800px) {
-      main { grid-template-columns: 1fr; gap: 16px; }
-    }
+    @media (max-width: 800px) { .detail-grid { grid-template-columns: 1fr; gap: 16px; } }
     .gallery, .details {
       background: var(--card);
       border: 1px solid var(--border);
@@ -97,221 +136,58 @@
       padding: 16px;
       box-shadow: 0 12px 30px rgba(45, 34, 56, 0.06);
     }
-    .details {
-      padding: 22px;
-      align-self: start;
-    }
-    .hero-frame {
-      position: relative;
-      border-radius: 16px;
-      overflow: hidden;
-      background: #efeaf2;
-    }
-    .main-img {
-      width: 100%;
-      aspect-ratio: 4/5;
-      object-fit: cover;
-      display: block;
-    }
+    .details { padding: 22px; align-self: start; }
+    .hero-frame { position: relative; border-radius: 16px; overflow: hidden; background: #efeaf2; }
+    .main-img { width: 100%; aspect-ratio: 4/5; object-fit: cover; display: block; }
     .img-badge {
-      position: absolute;
-      left: 12px;
-      bottom: 12px;
-      background: rgba(34, 28, 36, 0.78);
-      color: #fff;
-      backdrop-filter: blur(6px);
-      font-size: 11px;
-      font-weight: 500;
-      padding: 6px 11px;
-      border-radius: 999px;
+      position: absolute; left: 12px; bottom: 12px;
+      background: rgba(34, 28, 36, 0.78); color: #fff;
+      font-size: 11px; padding: 6px 11px; border-radius: 999px;
     }
-    .thumbs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
     .thumbs img {
-      width: 100%;
-      aspect-ratio: 1/1;
-      object-fit: cover;
-      border-radius: 12px;
-      cursor: pointer;
-      border: 2px solid transparent;
-      opacity: 0.76;
-      transition: 0.2s ease;
+      width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px;
+      cursor: pointer; border: 2px solid transparent; opacity: 0.76;
     }
-    .thumbs img.active {
-      border-color: var(--accent);
-      opacity: 1;
-      transform: translateY(-1px);
-    }
-    .eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      color: var(--gold);
-    }
-    h1 {
-      margin: 4px 0 6px;
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 34px;
-      line-height: 1.08;
-    }
-    .price-row {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin: 6px 0 2px;
-    }
+    .thumbs img.active { border-color: var(--accent); opacity: 1; }
+    .eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); }
+    h1 { margin: 4px 0 6px; font-family: 'Cormorant Garamond', Georgia, serif; font-size: 34px; line-height: 1.08; }
+    .price-row { display: flex; align-items: baseline; gap: 10px; margin: 6px 0 2px; }
     .price { font-size: 28px; font-weight: 700; }
-    .unit-tag { font-size: 13px; color: var(--muted); font-weight: 500; }
-    .meta { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
-    .label {
-      font-size: 11px;
-      font-weight: 700;
-      margin: 14px 0 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-    }
+    .unit-tag, .meta { color: var(--muted); font-size: 13px; }
+    .meta { margin-bottom: 14px; }
+    .label { font-size: 11px; font-weight: 700; margin: 14px 0 8px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
     .options { display: flex; flex-wrap: wrap; gap: 8px; }
     .opt-btn {
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--ink);
-      padding: 10px 14px;
-      border-radius: 12px;
-      cursor: pointer;
-      font-size: 13.5px;
-      font-weight: 600;
-      transition: 0.15s ease;
+      border: 1px solid var(--border); background: #fff; color: var(--ink);
+      padding: 10px 14px; border-radius: 12px; cursor: pointer; font-size: 13.5px; font-weight: 600;
     }
-    .opt-btn.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-      box-shadow: 0 4px 12px rgba(89, 73, 105, 0.25);
-    }
+    .opt-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
     .qty-row { display: flex; align-items: center; gap: 12px; }
-    .qty-box {
-      display: inline-flex;
-      align-items: center;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      overflow: hidden;
-    }
-    .qty-box button {
-      width: 38px;
-      height: 38px;
-      border: none;
-      background: transparent;
-      font-size: 18px;
-      cursor: pointer;
-      color: var(--ink);
-    }
-    .qty-box span { padding: 0 12px; font-weight: 700; min-width: 32px; text-align: center; }
+    .qty-box { display: inline-flex; align-items: center; border: 1px solid var(--border); border-radius: 12px; background: #fff; }
+    .qty-box button { width: 38px; height: 38px; border: none; background: transparent; font-size: 18px; cursor: pointer; }
+    .qty-box span { padding: 0 12px; font-weight: 700; }
     .add-btn, .wa-btn {
-      width: 100%;
-      margin-top: 10px;
-      padding: 14px;
-      border-radius: 14px;
-      border: none;
-      font-size: 14.5px;
-      font-weight: 700;
-      cursor: pointer;
+      width: 100%; margin-top: 10px; padding: 14px; border-radius: 14px;
+      border: none; font-size: 14.5px; font-weight: 700; cursor: pointer;
     }
     .add-btn { background: var(--ink); color: #fff; margin-top: 16px; }
     .wa-btn { background: var(--wa); color: #fff; }
-    .trust-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 16px;
-    }
-    .trust-card {
-      background: var(--accent-soft);
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      font-size: 11px;
-      line-height: 1.35;
-      color: var(--ink);
-    }
-    .trust-card strong {
-      display: block;
-      font-size: 11.5px;
-      margin-bottom: 2px;
-      color: var(--accent);
-    }
-    .faq {
-      margin-top: 16px;
-      border-top: 1px solid var(--border);
-    }
-    details {
-      border-bottom: 1px solid var(--border);
-      padding: 11px 0;
-    }
-    summary {
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    summary::after { content: "+"; color: var(--muted); font-size: 16px; }
-    details[open] summary::after { content: "−"; }
-    details p {
-      margin: 8px 0 2px;
-      font-size: 13px;
-      line-height: 1.55;
-      color: var(--muted);
-    }
-    footer {
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      padding: 0 16px 28px;
-    }
+    .notes { margin-top: 16px; font-size: 13.5px; line-height: 1.6; color: var(--muted); border-top: 1px solid var(--border); padding-top: 12px; }
 
-    /* Drawer */
-    .drawer {
-      position: fixed; inset: 0; background: rgba(24, 18, 28, 0.5);
-      display: none; justify-content: flex-end; z-index: 50;
-    }
+    .drawer { position: fixed; inset: 0; background: rgba(24,18,28,0.5); display: none; justify-content: flex-end; z-index: 50; }
     .drawer.open { display: flex; }
     .drawer-panel {
-      width: min(400px, 100%);
-      background: #f9f6f2;
-      height: 100%;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      overflow: auto;
+      width: min(400px, 100%); background: #f9f6f2; height: 100%;
+      padding: 20px; display: flex; flex-direction: column; gap: 11px; overflow: auto;
     }
     .cart-item {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
+      background: #fff; border: 1px solid var(--border); border-radius: 12px;
+      padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
     }
     input, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      background: #fff;
-      font-family: inherit;
-      font-size: 13.5px;
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border);
+      border-radius: 12px; background: #fff; font-family: inherit; font-size: 13.5px;
     }
   </style>
 </head>
@@ -322,64 +198,52 @@
     <button class="cart-btn" onclick="toggleCart(true)">Cart (<span id="cartCount">0</span>)</button>
   </header>
 
-  <main>
-    <div class="gallery">
-      <div class="hero-frame">
-        <img id="mainImg" class="main-img" alt="Organic Mehndi Cones" />
-        <div class="img-badge" id="imgBadge"></div>
-      </div>
-      <div class="thumbs" id="thumbs"></div>
+  <div class="container">
+    <div class="catalog-head">
+      <h2>Store Catalog</h2>
+      <span id="prodCount" style="color:var(--muted);font-size:13px;"></span>
     </div>
+    <div class="catalog-grid" id="catalogGrid"></div>
 
-    <div class="details">
-      <div class="eyebrow">Fresh Batch • Hand-Rolled</div>
-      <h1 id="prodName"></h1>
-      <div class="price-row">
-        <div class="price" id="packPrice"></div>
-        <div class="unit-tag" id="unitTag"></div>
-      </div>
-      <div class="meta" id="unitMeta"></div>
-
-      <div class="label">Select Pack Size</div>
-      <div class="options" id="sizeOptions"></div>
-
-      <div class="label">Quantity</div>
-      <div class="qty-row">
-        <div class="qty-box">
-          <button onclick="changeQty(-1)">−</button>
-          <span id="qtyVal">1</span>
-          <button onclick="changeQty(1)">+</button>
+    <div class="detail-grid">
+      <div class="gallery">
+        <div class="hero-frame">
+          <img id="mainImg" class="main-img" alt="Product" />
+          <div class="img-badge" id="imgBadge"></div>
         </div>
-        <span id="subtotalText" style="font-weight:700;font-size:14px;"></span>
+        <div class="thumbs" id="thumbs"></div>
       </div>
 
-      <button class="add-btn" onclick="addToCart()">Add Pack to Cart</button>
-      <button class="wa-btn" onclick="toggleCart(true)">Checkout on WhatsApp</button>
+      <div class="details">
+        <div class="eyebrow" id="prodBadge"></div>
+        <h1 id="prodName"></h1>
+        <div class="price-row">
+          <div class="price" id="packPrice"></div>
+          <div class="unit-tag" id="unitTag"></div>
+        </div>
+        <div class="meta" id="unitMeta"></div>
 
-      <div class="trust-grid">
-        <div class="trust-card"><strong>100% Organic</strong>Chemical-free paste</div>
-        <div class="trust-card"><strong>Freezer Safe</strong>Darkest stain lock</div>
-        <div class="trust-card"><strong>All India</strong>Safe courier pack</div>
-      </div>
+        <div id="sizeSection">
+          <div class="label">Select Pack Size</div>
+          <div class="options" id="sizeOptions"></div>
+        </div>
 
-      <div class="faq">
-        <details open>
-          <summary>Product Details & Storage</summary>
-          <p>• 20g each cone (₹30 per cone)<br>• Immediately store in freezer on delivery for best shelf life and dark stain.<br>• Thaw at room temperature for 15–20 mins before use.</p>
-        </details>
-        <details>
-          <summary>Stain & Color Result</summary>
-          <p>Fresh organic henna starts orange after scraping off and develops into a rich, deep maroon-brown stain within 24 to 48 hours.</p>
-        </details>
-        <details>
-          <summary>Shipping & Orders</summary>
-          <p>Shipping charges (if applicable based on pincode and quantity) will be confirmed on WhatsApp after you send your order list.</p>
-        </details>
+        <div class="label">Quantity</div>
+        <div class="qty-row">
+          <div class="qty-box">
+            <button onclick="changeQty(-1)">−</button>
+            <span id="qtyVal">1</span>
+            <button onclick="changeQty(1)">+</button>
+          </div>
+          <span id="subtotalText" style="font-weight:700;font-size:14px;"></span>
+        </div>
+
+        <button class="add-btn" onclick="addToCart()">Add to Cart</button>
+        <button class="wa-btn" onclick="toggleCart(true)">Checkout on WhatsApp</button>
+        <div class="notes" id="prodNotes"></div>
       </div>
     </div>
-  </main>
-
-  <footer>© Henna with Manu • Freshly Hand-Rolled Organic Mehndi</footer>
+  </div>
 
   <div class="drawer" id="cartDrawer" onclick="if(event.target===this)toggleCart(false)">
     <div class="drawer-panel">
@@ -397,13 +261,21 @@
   </div>
 
   <script>
-    // === EASY CUSTOMIZATION SECTION (Edit only this part later) ===
     const STORE_CONFIG = {
       whatsappNumber: "919634430675",
       notice: "✨ Freshly Hand-Rolled Organic Cones • Store in Freezer • Unlimited WhatsApp Orders ✨",
-      tagline: "Organic Henna • All India Shipping",
-      product: {
+      tagline: "Organic Henna • All India Shipping"
+    };
+
+    // === EK SAATH KAYI PRODUCTS YAHAN ADD KAREIN ===
+    // Pack-based product ke liye: pricingMode: "perCone", weightPerCone, pricePerCone, sizes
+    // Fixed-price product ke liye: pricingMode: "fixed", fixedPrice, unitLabel
+    const PRODUCTS = [
+      {
+        id: "organic-cones",
+        badge: "Bestseller • Hand-Rolled",
         name: "Organic Mehndi Cones",
+        pricingMode: "perCone",
         weightPerCone: 20,
         pricePerCone: 30,
         sizes: [6, 9, 12, 15, 50],
@@ -412,75 +284,132 @@
           { src: "20260713_085810_1(1).jpg", label: "20g Hand-Rolled Cone" },
           { src: "20260709_061601(1)(1).jpg", label: "24–48hr Dark Stain" },
           { src: "20260525_085335(1)(1).jpg", label: "Bundle Pack" }
-        ]
+        ],
+        notes: "• 20g each cone (₹30/cone)<br>• Keep stored in freezer for best stain<br>• Shipping charges confirmed on WhatsApp"
       }
-    };
+      // Example (future mein uncomment karke edit karein):
+      // ,{
+      //   id: "henna-powder-100g",
+      //   badge: "Fresh Batch",
+      //   name: "Organic Henna Powder",
+      //   pricingMode: "fixed",
+      //   fixedPrice: 220,
+      //   unitLabel: "100g pouch",
+      //   images: [{ src: "powder.jpg", label: "Triple Sifted Powder" }],
+      //   notes: "• 100% pure Rajasthani leaf powder"
+      // }
+    ];
 
-    let selectedSize = STORE_CONFIG.product.sizes[0];
+    let activeProdIdx = 0;
+    let selectedSize = null;
     let qty = 1;
     let cart = [];
 
-    function init() {
+    function getUnitPrice(prod, size) {
+      if (prod.pricingMode === "fixed") return prod.fixedPrice;
+      return (size || prod.sizes[0]) * prod.pricePerCone;
+    }
+
+    function renderCatalog() {
       document.getElementById("noticeBar").textContent = STORE_CONFIG.notice;
       document.getElementById("tagline").textContent = STORE_CONFIG.tagline;
-      document.getElementById("prodName").textContent = STORE_CONFIG.product.name;
+      document.getElementById("prodCount").textContent = `${PRODUCTS.length} product(s)`;
+
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = PRODUCTS.map((p, idx) => {
+        const startPrice = p.pricingMode === "fixed" ? p.fixedPrice : p.sizes[0] * p.pricePerCone;
+        const thumb = p.images[0]?.src || "";
+        return `
+          <div class="prod-card ${idx === activeProdIdx ? "active" : ""}" onclick="selectProduct(${idx})">
+            <img src="${thumb}" alt="${p.name}" />
+            <div class="name">${p.name}</div>
+            <div class="from">From ₹${startPrice}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function selectProduct(idx) {
+      activeProdIdx = idx;
+      const p = PRODUCTS[idx];
+      selectedSize = p.pricingMode === "perCone" ? p.sizes[0] : null;
+      qty = 1;
+
+      document.getElementById("prodBadge").textContent = p.badge || "Organic Henna";
+      document.getElementById("prodName").textContent = p.name;
+      document.getElementById("prodNotes").innerHTML = p.notes || "";
 
       const thumbs = document.getElementById("thumbs");
-      STORE_CONFIG.product.images.forEach((item, i) => {
+      thumbs.innerHTML = "";
+      p.images.forEach((m, i) => {
         const img = document.createElement("img");
-        img.src = item.src;
-        img.alt = item.label;
+        img.src = m.src;
+        img.alt = m.label || p.name;
         if (i === 0) img.classList.add("active");
         img.onclick = () => {
-          document.getElementById("mainImg").src = item.src;
-          document.getElementById("imgBadge").textContent = item.label;
+          document.getElementById("mainImg").src = m.src;
+          document.getElementById("imgBadge").textContent = m.label || "";
           document.querySelectorAll(".thumbs img").forEach(el => el.classList.remove("active"));
           img.classList.add("active");
         };
         thumbs.appendChild(img);
       });
-      document.getElementById("mainImg").src = STORE_CONFIG.product.images[0].src;
-      document.getElementById("imgBadge").textContent = STORE_CONFIG.product.images[0].label;
+      document.getElementById("mainImg").src = p.images[0]?.src || "";
+      document.getElementById("imgBadge").textContent = p.images[0]?.label || "";
 
+      const sizeSec = document.getElementById("sizeSection");
       const sizeWrap = document.getElementById("sizeOptions");
-      STORE_CONFIG.product.sizes.forEach(size => {
-        const btn = document.createElement("button");
-        btn.className = "opt-btn" + (size === selectedSize ? " active" : "");
-        btn.textContent = `${size} cones`;
-        btn.onclick = () => {
-          selectedSize = size;
-          document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
-          btn.classList.add("active");
-          renderPrice();
-        };
-        sizeWrap.appendChild(btn);
-      });
+      if (p.pricingMode === "perCone") {
+        sizeSec.style.display = "block";
+        sizeWrap.innerHTML = "";
+        p.sizes.forEach(size => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn" + (size === selectedSize ? " active" : "");
+          btn.textContent = `${size} cones`;
+          btn.onclick = () => {
+            selectedSize = size;
+            document.querySelectorAll(".opt-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderPrice();
+          };
+          sizeWrap.appendChild(btn);
+        });
+      } else {
+        sizeSec.style.display = "none";
+      }
+
+      renderCatalog();
       renderPrice();
     }
 
-    function packAmount(size) {
-      return size * STORE_CONFIG.product.pricePerCone;
-    }
-
     function renderPrice() {
-      const p = STORE_CONFIG.product;
-      const singlePack = packAmount(selectedSize);
-      document.getElementById("packPrice").textContent = `₹${singlePack}`;
-      document.getElementById("unitTag").textContent = `(₹${p.pricePerCone}/cone)`;
-      document.getElementById("unitMeta").textContent = `${p.weightPerCone}g each • ${selectedSize * p.weightPerCone}g total pack`;
+      const p = PRODUCTS[activeProdIdx];
+      const unitAmt = getUnitPrice(p, selectedSize);
+      document.getElementById("packPrice").textContent = `₹${unitAmt}`;
+      if (p.pricingMode === "perCone") {
+        document.getElementById("unitTag").textContent = `(₹${p.pricePerCone}/cone)`;
+        document.getElementById("unitMeta").textContent = `${p.weightPerCone}g each • ${selectedSize * p.weightPerCone}g total pack`;
+      } else {
+        document.getElementById("unitTag").textContent = p.unitLabel || "";
+        document.getElementById("unitMeta").textContent = "Ready to add to cart";
+      }
       document.getElementById("qtyVal").textContent = qty;
-      document.getElementById("subtotalText").textContent = `Subtotal: ₹${singlePack * qty}`;
+      document.getElementById("subtotalText").textContent = `Subtotal: ₹${unitAmt * qty}`;
     }
 
-    function changeQty(delta) {
-      qty = Math.max(1, qty + delta);
+    function changeQty(d) {
+      qty = Math.max(1, qty + d);
       renderPrice();
     }
 
     function addToCart() {
-      const existing = cart.find(item => item.size === selectedSize);
+      const p = PRODUCTS[activeProdIdx];
+      const label = p.pricingMode === "perCone" ? `${selectedSize} cones` : (p.unitLabel || "Standard");
+      const unitPrice = getUnitPrice(p, selectedSize);
+      const key = `${p.id}__${label}`;
+      const existing = cart.find(i => i.key === key);
       if (existing) existing.qty += qty;
-      else cart.push({ size: selectedSize, qty, unitPackPrice: packAmount(selectedSize) });
+      else cart.push({ key, name: p.name, label, qty, unitPrice });
       qty = 1;
       renderPrice();
       renderCart();
@@ -493,25 +422,18 @@
 
     function renderCart() {
       const wrap = document.getElementById("cartItems");
-      const totalCount = cart.reduce((s, i) => s + i.qty, 0);
-      const totalAmt = cart.reduce((s, i) => s + i.qty * i.unitPackPrice, 0);
-      document.getElementById("cartCount").textContent = totalCount;
-      document.getElementById("cartTotal").textContent = `Total: ₹${totalAmt}`;
-
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.qty * i.unitPrice, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = `Total: ₹${total}`;
       if (!cart.length) {
         wrap.innerHTML = "<p style='color:#6c6370;'>Cart is empty.</p>";
         return;
       }
       wrap.innerHTML = cart.map((item, idx) => `
         <div class="cart-item">
-          <div>
-            <strong>${STORE_CONFIG.product.name}</strong><br/>
-            <small>${item.size} cones × ${item.qty}</small>
-          </div>
-          <div>
-            ₹${item.size * item.qty * STORE_CONFIG.product.pricePerCone}
-            <button onclick="removeItem(${idx})" style="margin-left:8px;border:none;background:none;cursor:pointer;">🗑</button>
-          </div>
+          <div><strong>${item.name}</strong><br><small>${item.label} × ${item.qty}</small></div>
+          <div>₹${item.qty * item.unitPrice} <button onclick="removeItem(${idx})" style="border:none;background:none;cursor:pointer;">🗑</button></div>
         </div>
       `).join("");
     }
@@ -522,13 +444,12 @@
     }
 
     function sendWhatsAppOrder() {
-      if (!cart.length) return alert("Please add a pack first.");
+      if (!cart.length) return alert("Please add a product first.");
       const name = document.getElementById("custName").value.trim();
       const phone = document.getElementById("custPhone").value.trim();
       const addr = document.getElementById("custAddress").value.trim();
-      const lines = cart.map(i => `- ${i.size} cones × ${i.qty} = ₹${i.qty * i.unitPackPrice}`);
-      const total = cart.reduce((s, i) => s + i.qty * i.unitPackPrice, 0);
-
+      const lines = cart.map(i => `- ${i.name} (${i.label}) × ${i.qty} = ₹${i.qty * i.unitPrice}`);
+      const total = cart.reduce((s, i) => s + i.qty * i.unitPrice, 0);
       const msg = [
         "New Order — Henna with Manu",
         ...lines,
@@ -537,12 +458,11 @@
         phone ? `Phone: ${phone}` : "",
         addr ? `Address: ${addr}` : ""
       ].filter(Boolean).join("\n");
-
-      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-      window.open(url, "_blank");
+      window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, "_blank");
     }
 
-    init();
+    selectProduct(0);
+    renderCart();
   </script>
 </body>
 </html>
